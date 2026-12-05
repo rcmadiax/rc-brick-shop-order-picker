@@ -1,4 +1,9 @@
-RC BRICK SHOP Order Picker & Packer v0.9.14
+RC BRICK SHOP Order Picker & Packer v0.9.15
+
+WHAT'S NEW — v0.9.15
+- iPhone landscape picking and packing rows use content-driven heights; vertical marketplace markers no longer contribute to intrinsic row sizing. Cards remain compact and long titles can wrap.
+- Session details and Reset share a compact row when collapsed; expanded details and Help remain accessible by scrolling the sidebar. No settings dialog.
+- Approved portrait layout and iPad landscape styles unchanged. All operational JavaScript and progress storage unchanged. iOS verification remains required.
 
 WHAT'S NEW — v0.9.14
 - Phone portrait uses a fixed, safe-area-aware workspace with a compact control panel and independent checklist scrolling. The order tracker is no longer sticky over scrolling content.

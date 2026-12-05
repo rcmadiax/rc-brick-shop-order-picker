@@ -415,3 +415,29 @@ html {-webkit-text-size-adjust:100%;text-size-adjust:100%;}
   .sidebar .session-details summary,.sidebar .picker-help summary {min-height:44px;}
   .sidebar #statsTools .actions {margin-top:4px;}
 }
+
+/* v0.9.15: short landscape rows must size from their content, not the
+   orthogonal (vertical writing mode) marketplace label. Keep the label
+   outside normal flow and let the card determine the row height. */
+@media (orientation:landscape) and (max-height:529px) {
+  #list {display:block;flex:1 1 0px;min-height:0;overflow-y:auto;overflow-x:hidden;}
+  .pick-row {display:block;position:relative;padding-left:25px;min-height:0;height:auto;margin:5px 0;}
+  .pick-row > .market-tag,.pick-row > .market-marker {position:absolute;left:0;top:0;bottom:0;width:20px;height:auto;min-height:0;max-height:100%;}
+  .pick-row > .market-marker {display:flex;flex-direction:column;gap:3px;}
+  .pick-row > .market-marker > .market-tag {flex:1 1 0px;min-height:0;max-height:100%;}
+  .pick-row > .card {display:grid;grid-template-rows:auto;align-content:center;min-height:68px;height:auto;max-height:none;width:100%;margin:0;padding:7px;}
+  .pick-row:has(> .market-marker) > .card {min-height:84px;}
+  .pick-row .market-marker .market-tag.brick-link {min-height:0;}
+  .packline {display:block;position:relative;padding-left:25px;min-height:0;height:auto;}
+  .packline > .market-tag,.packline > .market-marker {position:absolute;left:0;top:6px;bottom:6px;width:20px;height:auto;min-height:0;}
+  .packline > .market-marker > .market-tag {flex:1 1 0px;min-height:0;}
+  .packline .packitem {min-height:76px;height:auto;align-content:center;}
+  .packline:has(> .market-marker) .packitem {min-height:84px;}
+  #statsTools {display:flex;flex-wrap:wrap;align-items:center;gap:3px;}
+  #statsTools > .session-details {flex:1 1 0;min-width:0;}
+  #statsTools > .session-details[open] {flex-basis:100%;}
+  #statsTools > .session-details summary {font-size:10px;gap:3px;}
+  #statsTools > .actions {flex:0 0 auto;margin:0;}
+  #statsTools > .actions button {font-size:10px;padding:4px 6px;}
+  #statsTools > #packAction {flex:1 1 100%;}
+}
