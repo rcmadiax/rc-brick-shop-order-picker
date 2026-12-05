@@ -88,18 +88,6 @@ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset
 $('#closeImg').onclick=()=>{$('#imgModal').hidden=true;$('#bigImg').src=''};$('#imgModal').onclick=e=>{if(e.target.id==='imgModal'){$('#imgModal').hidden=true;$('#bigImg').src=''}};
 document.addEventListener('error',event=>{const image=event.target;if(!(image instanceof HTMLImageElement)||!image.matches('.pickimg, .partimg'))return;const box=image.parentElement;if(!box)return;box.removeAttribute('data-img');box.innerHTML=`<div class='noimg' role='img' aria-label='Image not available' title='Image not available'>${ico('camera')}<span>—</span></div>`},true);
 
-// Responsive session utilities and measured viewport. Fixed edge margins are defined in CSS.
-const shortLandscape=window.matchMedia('(orientation:landscape) and (max-height:529px)');
-const utilityDialog=$('#utilityDialog'), statsTools=$('#statsTools'), helpTools=$('#pickerHelp');
-function arrangeUtilities(){
-  if(utilityDialog.open)utilityDialog.close();
-  if(shortLandscape.matches){$('#compactUtilities').append(statsTools,helpTools);statsTools.hidden=!rows.length;}
-  else {$('#stats').append(statsTools);$('.sidebar').append(helpTools);statsTools.hidden=false;}
-}
-arrangeUtilities();
-if(shortLandscape.addEventListener)shortLandscape.addEventListener('change',arrangeUtilities);else shortLandscape.addListener(arrangeUtilities);
-$('#displaySettings').addEventListener('click',()=>{statsTools.hidden=shortLandscape.matches&&!rows.length;utilityDialog.showModal();});
-$('#closeUtility').addEventListener('click',()=>utilityDialog.close());
 let viewportFrame=0;
 function measureViewport(){cancelAnimationFrame(viewportFrame);viewportFrame=requestAnimationFrame(()=>{const v=window.visualViewport;if(v&&Math.abs(v.scale-1)<0.01&&v.height>0){document.documentElement.style.setProperty('--visible-height',Math.floor(v.height)+'px');}else document.documentElement.style.removeProperty('--visible-height');});}
 window.addEventListener('resize',measureViewport);window.addEventListener('pageshow',measureViewport);if(window.visualViewport)window.visualViewport.addEventListener('resize',measureViewport);measureViewport();

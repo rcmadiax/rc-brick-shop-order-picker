@@ -1,4 +1,10 @@
-RC BRICK SHOP Order Picker & Packer v0.9.13
+RC BRICK SHOP Order Picker & Packer v0.9.14
+
+WHAT'S NEW — v0.9.14
+- Phone portrait uses a fixed, safe-area-aware workspace with a compact control panel and independent checklist scrolling. The order tracker is no longer sticky over scrolling content.
+- Phone layouts use the dynamic viewport directly instead of capping it to measured visualViewport height. The bottom uses the larger of 14px and the hardware safe area; portrait top has a minimum 64px clearance.
+- Removed the settings dialog. Session details, Reset and Help remain in the control panel; short screens can scroll that panel independently.
+- Picking, packing, import, order quantities and saved progress keys are unchanged. iOS appearance remains subject to device verification.
 
 WHAT'S NEW — v0.9.13
 - Retains approved Standard top clearance (34 CSS px; 28 in short landscape), plus device safe-area inset.
