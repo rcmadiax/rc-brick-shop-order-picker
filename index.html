@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>RC BRICK SHOP • Order Picking &amp; Packing</title>
   <link rel="stylesheet" href="ui/icons.css">
-  <link rel="stylesheet" href="picker.css?v=0.9.12">
-  <link rel="manifest" href="manifest.webmanifest?v=0.9.12">
+  <link rel="stylesheet" href="picker.css?v=0.9.13">
+  <link rel="manifest" href="manifest.webmanifest?v=0.9.13">
   <meta name="theme-color" content="#f5f7fb">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Order Picker">
-  <link rel="icon" href="icons/icon-192.png?v=0.9.12" type="image/png">
-  <link rel="apple-touch-icon" href="icons/icon-192.png?v=0.9.12">
+  <link rel="icon" href="icons/icon-192.png?v=0.9.13" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png?v=0.9.13">
 </head>
 <body>
 <main class="picker-app">
@@ -42,7 +42,7 @@
       <details id="pickerHelp" class="picker-help"><summary><span data-rc-icon="circle-help"></span> Help</summary><p>ZIP: eBay, Brick Owl (both CSVs), BrickLink. Single CSV: eBay or BrickLink. Tap a row to pick or undo; tap its photo to enlarge. Filters: all / unpicked / picked. Orange order letters identify the order bins. Packing unlocks when all items are picked. Confirm the order or tracking number before marking packed. Progress is saved locally for each uploaded report.</p></details>
     </aside>
     <section class="results" aria-label="Order picking and packing workspace">
-      <div class="results-header"><span data-rc-icon="clipboard-list"></span><h2 id="workspaceTitle">Pick</h2><button id="displaySettings" class="display-settings" type="button" data-rc-icon="settings" aria-label="Display and session settings" title="Display and session settings" aria-haspopup="dialog"></button></div>
+      <div class="results-header"><span data-rc-icon="clipboard-list"></span><h2 id="workspaceTitle">Pick</h2><button id="displaySettings" class="display-settings" type="button" data-rc-icon="settings" aria-label="Session settings and version" title="Session settings and version" aria-haspopup="dialog"></button></div>
       <div id="mobileTrackerAnchor" hidden></div>
       <div id="list" tabindex="0" aria-label="Order checklist"><div class="empty"><span data-rc-icon="folder-open"></span><span>ZIP / CSV</span></div></div>
     </section>
@@ -59,15 +59,12 @@
   <img id="bigImg" alt="Enlarged part image">
 </div>
 <dialog id="utilityDialog" aria-labelledby="utilityTitle">
-  <div class="utility-head"><strong id="utilityTitle">Settings <small class="display-version">v0.9.12</small></strong><button id="closeUtility" type="button" data-rc-icon="x" aria-label="Close settings"></button></div>
-  <label class="clearance-label" for="clearance">Screen-edge clearance</label>
-  <select id="clearance"><option value="0">Standard</option><option value="12">Extra</option><option value="24">Maximum</option></select>
-  <p class="clearance-note">If iOS fades an edge, increase clearance. Applies to this device only.</p>
+  <div class="utility-head"><strong id="utilityTitle">Settings <small class="display-version">v0.9.13</small></strong><button id="closeUtility" type="button" data-rc-icon="x" aria-label="Close settings"></button></div>
   <div id="compactUtilities"></div>
 </dialog>
 <script src="jszip.min.js"></script>
 <script src="ui/icons.js"></script>
-<script src="picker.js?v=0.9.12"></script>
+<script src="picker.js?v=0.9.13"></script>
 <script>
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));

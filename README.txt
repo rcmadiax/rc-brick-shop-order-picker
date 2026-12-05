@@ -1,4 +1,10 @@
-RC BRICK SHOP Order Picker & Packer v0.9.12
+RC BRICK SHOP Order Picker & Packer v0.9.13
+
+WHAT'S NEW — v0.9.13
+- Retains approved Standard top clearance (34 CSS px; 28 in short landscape), plus device safe-area inset.
+- Bottom, left and right use a matching 14 CSS px margin inside mobile device safe areas. No added bottom glass clearance.
+- Removes the clearance selector and ignores old clearance preferences. Session settings, version display, and short-landscape Reset/Help access remain.
+- Order logic and progress storage unchanged. Cache version updated.
 
 WHAT'S NEW — v0.9.11
 - Additional 16px top / 18px bottom mobile clearance, plus device safe-area insets; horizontal padding also adds to safe-area insets. No global scaling or OS setting changes required.
@@ -57,3 +63,6 @@ V0.9.12 UPDATE
 
 LOCAL VALIDATION v0.9.12
 Isolated Chromium with simulated safe area insets, mocked storage and blocked external requests: 6 viewport sizes (1133x744, 393x852, 430x932, 932x430, 852x393, 667x375), 91 rows and 33 packing groups and 4 lettered orders unchanged; picking, undo, filtering, completion, packing, reset, re-import, rotation, settings access and all clearance options tested. Standard clearance sidebar fits in tested short landscape sizes; larger clearance can require internal scrolling on short screens. Real iOS rendering and service-worker upgrade still need device testing.
+
+LOCAL VALIDATION v0.9.13
+Isolated Chromium, six viewport sizes with simulated safe-area insets and old Maximum clearance preference seeded: fixed approved top margin and equal 14px bottom/right margin inside safe areas verified. 91 picking rows, 33 packing groups, four lettered orders identical to v0.9.12. Import, pick/undo, filters, completion, progress restoration, pack/undo, reset, rotation, settings access and marketplace label clearance passed. No live iOS rendering or service-worker deployment test performed.

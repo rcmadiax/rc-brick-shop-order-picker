@@ -88,14 +88,9 @@ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset
 $('#closeImg').onclick=()=>{$('#imgModal').hidden=true;$('#bigImg').src=''};$('#imgModal').onclick=e=>{if(e.target.id==='imgModal'){$('#imgModal').hidden=true;$('#bigImg').src=''}};
 document.addEventListener('error',event=>{const image=event.target;if(!(image instanceof HTMLImageElement)||!image.matches('.pickimg, .partimg'))return;const box=image.parentElement;if(!box)return;box.removeAttribute('data-img');box.innerHTML=`<div class='noimg' role='img' aria-label='Image not available' title='Image not available'>${ico('camera')}<span>—</span></div>`},true);
 
-// v0.9.12: display-only preferences, responsive utilities and measured viewport.
+// Responsive session utilities and measured viewport. Fixed edge margins are defined in CSS.
 const shortLandscape=window.matchMedia('(orientation:landscape) and (max-height:529px)');
 const utilityDialog=$('#utilityDialog'), statsTools=$('#statsTools'), helpTools=$('#pickerHelp');
-const clearanceKey='rcbs-picker-display-clearance';
-let clearance='0';try {const v=localStorage.getItem(clearanceKey);if(['0','12','24'].includes(v))clearance=v;}catch(_){}
-function applyClearance(v){if(!['0','12','24'].includes(v))v='0';document.documentElement.style.setProperty('--extra-clearance',v+'px');$('#clearance').value=v;}
-applyClearance(clearance);
-$('#clearance').addEventListener('change',e=>{applyClearance(e.target.value);try{localStorage.setItem(clearanceKey,e.target.value)}catch(_){}});
 function arrangeUtilities(){
   if(utilityDialog.open)utilityDialog.close();
   if(shortLandscape.matches){$('#compactUtilities').append(statsTools,helpTools);statsTools.hidden=!rows.length;}
