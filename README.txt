@@ -1,4 +1,4 @@
-RC BRICK SHOP Order Picker & Packer v0.9.11
+RC BRICK SHOP Order Picker & Packer v0.9.12
 
 WHAT'S NEW — v0.9.11
 - Additional 16px top / 18px bottom mobile clearance, plus device safe-area insets; horizontal padding also adds to safe-area insets. No global scaling or OS setting changes required.
@@ -48,3 +48,12 @@ Use the current compatible RC BRICK SHOP Management BL/BO Label Creator for matc
 
 LOCAL VALIDATION — v0.9.11
 Isolated Chromium, mocked localStorage, network blocked, simulated nonzero device safe-area insets. Compared same November 30 ZIP to v0.9.10: 91 picking rows, 33 packing groups, 4 lettered orders, identical records. Passed import, pick/undo, filters, completion notices, progress restoration, packing/undo, reset, and layout tests at 1133x744, 393x852, 430x932, 932x430, 852x393 and 667x375. Portrait/landscape rotation preserved picking progress and relocated the tracker. Actual iOS Safari/PWA and Liquid Glass rendering are pending.
+
+V0.9.12 UPDATE
+- Stronger extra clearance above/below the app (34/42 CSS px on touch devices, 28/36 in short landscape), added to OS safe areas. Settings offers Standard, Extra (+12 px per vertical edge), Maximum (+24). Stored separately from order progress.
+- Short landscape keeps import, mode, filters, progress and order letters visible; session details, reset and help move into settings. Very short available viewports retain a sidebar scroll fallback.
+- Uses the measured visual viewport height at normal zoom in addition to dynamic viewport units; text autosizing stabilized. Pinch zoom remains enabled.
+- Actual iOS glass appearance must be verified on device. No changes to order parsing, quantities, grouping, or saved order keys.
+
+LOCAL VALIDATION v0.9.12
+Isolated Chromium with simulated safe area insets, mocked storage and blocked external requests: 6 viewport sizes (1133x744, 393x852, 430x932, 932x430, 852x393, 667x375), 91 rows and 33 packing groups and 4 lettered orders unchanged; picking, undo, filtering, completion, packing, reset, re-import, rotation, settings access and all clearance options tested. Standard clearance sidebar fits in tested short landscape sizes; larger clearance can require internal scrolling on short screens. Real iOS rendering and service-worker upgrade still need device testing.

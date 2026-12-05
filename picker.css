@@ -328,3 +328,51 @@ button:focus-visible,summary:focus-visible,.upload:focus-within,#list:focus-visi
   .navpack button {min-height:44px;padding:5px;}
   .completion-notice {left:calc(50% + (var(--sidebar-width) + var(--workspace-gap) + var(--frame-left) - var(--frame-right))/2);right:auto;transform:translateX(-50%);margin:0;width:min(420px,calc(100vw - var(--sidebar-width) - var(--workspace-gap) - var(--frame-left) - var(--frame-right) - 12px));}
 }
+
+/* v0.9.12: keep the entire working surface away from translucent browser edges.
+   The display preference is independent of order/session persistence. */
+:root {--extra-clearance:0px; --edge-top:34px; --edge-bottom:42px;}
+html {-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+@media (pointer:coarse), (max-width:760px), (orientation:landscape) and (max-height:529px) {
+ :root {--frame-top:calc(var(--safe-top) + var(--edge-top) + var(--extra-clearance));--frame-bottom:calc(var(--safe-bottom) + var(--edge-bottom) + var(--extra-clearance));--frame-left:calc(var(--safe-left) + 14px);--frame-right:calc(var(--safe-right) + 14px);}
+ .picker-app {height:100vh;height:min(100dvh,var(--visible-height,100dvh));}
+}
+@media (min-width:761px) and (min-height:530px) {
+ .picker-app {height:100vh;height:min(100dvh,var(--visible-height,100dvh));}
+}
+.results-header .display-settings {margin-left:auto;flex:none;width:44px;height:44px;border:1px solid #d9dee8;background:#f1f5fb;border-radius:8px;display:grid;place-items:center;color:#526e8b;}
+#utilityDialog {border:1px solid #d9dee8;border-radius:12px;padding:12px;width:min(370px,calc(100vw - var(--frame-left) - var(--frame-right)));max-height:calc(100dvh - var(--frame-top) - var(--frame-bottom));overflow:auto;color:#25354e;background:white;box-shadow:0 8px 36px #17203335;}
+#utilityDialog::backdrop {background:#17203366;}
+.utility-head {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;}
+#closeUtility {min-width:44px;min-height:44px;border:1px solid #d9dee8;border-radius:8px;background:#f1f5fb;color:#526e8b;}
+.clearance-label {display:block;font-size:12px;font-weight:800;margin-bottom:5px;}
+#clearance {width:100%;min-height:44px;border:1px solid #d9dee8;border-radius:8px;background:white;color:#25354e;font:inherit;padding:6px;}
+.clearance-note {font-size:11px;color:#52637b;line-height:1.4;margin:5px 0 10px;}
+#compactUtilities>* {margin-top:6px;}
+@media (orientation:landscape) and (max-height:529px) {
+ :root {--edge-top:28px;--edge-bottom:36px;}
+ /* No tall session card or offscreen reset/help. Those controls live in settings. */
+ .picker-app {height:100vh;height:min(100dvh,var(--visible-height,100dvh));}
+ .workspace {display:grid;grid-template-columns:clamp(142px,23vw,184px) minmax(0,1fr);height:100%;gap:7px;align-items:stretch;overflow:hidden;}
+ .sidebar {display:flex;position:static;min-height:0;max-height:100%;margin:0;gap:4px;overflow:auto;overscroll-behavior:contain;}
+ .sidebar>.upload {order:0;min-height:44px;padding:4px 6px;flex-direction:row;gap:5px;}
+ .sidebar>.controls {order:1;padding:3px;gap:3px;flex-direction:column;}
+ .sidebar>.stats {order:2;padding:6px;}
+ .sidebar .progress {margin:4px 0;height:6px;}
+ .sidebar .order-tracker {padding:4px 0 0;margin:0;border-bottom:0;}
+ .tracker-head {margin-bottom:3px;}
+ .tracker-badges {display:flex;overflow-x:auto;overflow-y:hidden;max-height:none;padding-bottom:1px;gap:4px;}
+ .tracker-badge {flex:0 0 38px;min-height:34px;padding:2px;}
+ .tracker-badge strong {font-size:14px;}
+ .modebar,.filters {gap:3px;}
+ .modebar button,.filters button {min-height:44px;padding:3px;gap:3px;font-size:11px;}
+ .modebar button .rc-icon {width:16px;height:16px;}
+ .results {display:flex;flex-direction:column;min-height:0;overflow:hidden;padding:6px;}
+ .results-header {flex:none;padding-bottom:3px;}
+ #list {min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;}
+ .results-header .display-settings {width:44px;height:44px;}
+ .completion-notice {left:var(--frame-left);right:var(--frame-right);margin-inline:auto;transform:none;width:min(420px,calc(100vw - var(--frame-left) - var(--frame-right)));}
+}
+
+.display-version {font-size:10px;color:#68788e;font-weight:600;margin-left:5px;}
+#utilityDialog {max-height:calc(min(100dvh,var(--visible-height,100dvh)) - var(--frame-top) - var(--frame-bottom));}

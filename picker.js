@@ -34,7 +34,7 @@ const trackerMedia=window.matchMedia('(max-width:599px), (max-width:760px) and (
 function renderOrderTracker(){
   const tracker=$('#orderTracker'),badges=$('#orderBadges');
   if(trackerMedia.matches){if(tracker.parentElement!==$('#mobileTrackerAnchor'))$('#mobileTrackerAnchor').appendChild(tracker)}
-  else if(tracker.parentElement!==$('#stats'))$('#sessionDetails').before(tracker);
+  else if(tracker.parentElement!==$('#stats'))$('#stats .progress').after(tracker);
   const groups=letteredOrderProgress();
   tracker.hidden=mode!=='pick'||!groups.length;
   $('#mobileTrackerAnchor').hidden=tracker.hidden||!trackerMedia.matches;
@@ -87,3 +87,24 @@ $('#file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{const isZ
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))});renderPick()});$('#reset').onclick=()=>{if(confirm('Reset every item to unpicked and every package to unpacked?')){dismissCompletion();rows.forEach(r=>r.picked=false);packages.forEach(p=>p.packed=false);localStorage.removeItem(sessionKey);mode='pick';renderPick()}};$('#pickMode').onclick=renderPick;$('#packMode').onclick=()=>{if(rows.length&&rows.every(r=>r.picked)){packageIndex=Math.max(0,packages.findIndex(p=>!p.packed));if(packageIndex<0)packageIndex=0;renderPack()}};
 $('#closeImg').onclick=()=>{$('#imgModal').hidden=true;$('#bigImg').src=''};$('#imgModal').onclick=e=>{if(e.target.id==='imgModal'){$('#imgModal').hidden=true;$('#bigImg').src=''}};
 document.addEventListener('error',event=>{const image=event.target;if(!(image instanceof HTMLImageElement)||!image.matches('.pickimg, .partimg'))return;const box=image.parentElement;if(!box)return;box.removeAttribute('data-img');box.innerHTML=`<div class='noimg' role='img' aria-label='Image not available' title='Image not available'>${ico('camera')}<span>—</span></div>`},true);
+
+// v0.9.12: display-only preferences, responsive utilities and measured viewport.
+const shortLandscape=window.matchMedia('(orientation:landscape) and (max-height:529px)');
+const utilityDialog=$('#utilityDialog'), statsTools=$('#statsTools'), helpTools=$('#pickerHelp');
+const clearanceKey='rcbs-picker-display-clearance';
+let clearance='0';try {const v=localStorage.getItem(clearanceKey);if(['0','12','24'].includes(v))clearance=v;}catch(_){}
+function applyClearance(v){if(!['0','12','24'].includes(v))v='0';document.documentElement.style.setProperty('--extra-clearance',v+'px');$('#clearance').value=v;}
+applyClearance(clearance);
+$('#clearance').addEventListener('change',e=>{applyClearance(e.target.value);try{localStorage.setItem(clearanceKey,e.target.value)}catch(_){}});
+function arrangeUtilities(){
+  if(utilityDialog.open)utilityDialog.close();
+  if(shortLandscape.matches){$('#compactUtilities').append(statsTools,helpTools);statsTools.hidden=!rows.length;}
+  else {$('#stats').append(statsTools);$('.sidebar').append(helpTools);statsTools.hidden=false;}
+}
+arrangeUtilities();
+if(shortLandscape.addEventListener)shortLandscape.addEventListener('change',arrangeUtilities);else shortLandscape.addListener(arrangeUtilities);
+$('#displaySettings').addEventListener('click',()=>{statsTools.hidden=shortLandscape.matches&&!rows.length;utilityDialog.showModal();});
+$('#closeUtility').addEventListener('click',()=>utilityDialog.close());
+let viewportFrame=0;
+function measureViewport(){cancelAnimationFrame(viewportFrame);viewportFrame=requestAnimationFrame(()=>{const v=window.visualViewport;if(v&&Math.abs(v.scale-1)<0.01&&v.height>0){document.documentElement.style.setProperty('--visible-height',Math.floor(v.height)+'px');}else document.documentElement.style.removeProperty('--visible-height');});}
+window.addEventListener('resize',measureViewport);window.addEventListener('pageshow',measureViewport);if(window.visualViewport)window.visualViewport.addEventListener('resize',measureViewport);measureViewport();
