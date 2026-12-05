@@ -1,6 +1,17 @@
-RC BRICK SHOP Order Picker & Packer v0.9.9
+RC BRICK SHOP Order Picker & Packer v0.9.11
 
-WHAT'S NEW — v0.9.9
+WHAT'S NEW — v0.9.11
+- Additional 16px top / 18px bottom mobile clearance, plus device safe-area insets; horizontal padding also adds to safe-area insets. No global scaling or OS setting changes required.
+- Dedicated compact landscape layout for viewports at least 600px wide and below 530px tall. Both panes scroll independently, main controls appear before session stats, and order/packing confirmations remain available.
+- Phone portrait uses a protected scrollport with the sticky order tracker. iPad landscape retains separate checklist scrolling. Enlarged image controls and completion notices respect the frame.
+- Import, quantities, packing, storage keys and marketplace identity logic unchanged. Only the tracker placement media query changed in picker.js. Actual iOS Liquid Glass overlay behavior requires on-device verification.
+- Cache version updated. Deploy to the same URL, then refresh/reopen.
+
+PREVIOUS BEHAVIOR — v0.9.10
+- PICK mode BrickLink marker: smaller type, tighter letter spacing and additional end padding. Order letter, marketplace name and color retained. PACK mode and picking logic unchanged.
+- Cache version updated; existing progress storage keys unchanged.
+
+PREVIOUS BEHAVIOR — v0.9.9
 - Shared RC universal offline SVG icons. Compact ZIP/CSV import, pick/pack and icon filters, numeric progress, bin and quantity indicators, collapsible session details and help.
 - Picking cards still toggle picked/unpicked. Green checkmarks identify picked rows; empty circles identify pending rows. Vertical marketplace labels and order-bin letters remain unchanged.
 - Landscape tablet layout keeps the control panel visible at typical viewport sizes; the checklist scrolls independently. Very large batches or open help may require internal sidebar scrolling. Phone portrait retains normal vertical scrolling.
@@ -34,3 +45,6 @@ INSTALL / UPDATE
 4. Upload the same daily ZIP for the entire session. Progress is keyed to the uploaded file name and size, as in v0.9.5.
 
 Use the current compatible RC BRICK SHOP Management BL/BO Label Creator for matching letter assignments. Verify the same daily report is used in both tools.
+
+LOCAL VALIDATION — v0.9.11
+Isolated Chromium, mocked localStorage, network blocked, simulated nonzero device safe-area insets. Compared same November 30 ZIP to v0.9.10: 91 picking rows, 33 packing groups, 4 lettered orders, identical records. Passed import, pick/undo, filters, completion notices, progress restoration, packing/undo, reset, and layout tests at 1133x744, 393x852, 430x932, 932x430, 852x393 and 667x375. Portrait/landscape rotation preserved picking progress and relocated the tracker. Actual iOS Safari/PWA and Liquid Glass rendering are pending.

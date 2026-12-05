@@ -30,7 +30,7 @@ function letteredOrderProgress(){
   }
   return [...groups.values()].sort((a,b)=>a.letter.length-b.letter.length||a.letter.localeCompare(b.letter));
 }
-const trackerMedia=window.matchMedia('(max-width:760px)');
+const trackerMedia=window.matchMedia('(max-width:599px), (max-width:760px) and (orientation:portrait), (max-width:760px) and (min-height:530px)');
 function renderOrderTracker(){
   const tracker=$('#orderTracker'),badges=$('#orderBadges');
   if(trackerMedia.matches){if(tracker.parentElement!==$('#mobileTrackerAnchor'))$('#mobileTrackerAnchor').appendChild(tracker)}
