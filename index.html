@@ -4,62 +4,63 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>RC BRICK SHOP • Order Picking &amp; Packing</title>
-  <link rel="stylesheet" href="picker.css">
-  <link rel="manifest" href="manifest.webmanifest?v=0.9.8">
+  <link rel="stylesheet" href="ui/icons.css">
+  <link rel="stylesheet" href="picker.css?v=0.9.9">
+  <link rel="manifest" href="manifest.webmanifest?v=0.9.9">
   <meta name="theme-color" content="#f5f7fb">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Order Picker">
-  <link rel="icon" href="icons/icon-192.png?v=0.9.8" type="image/png">
-  <link rel="apple-touch-icon" href="icons/icon-192.png?v=0.9.8">
+  <link rel="icon" href="icons/icon-192.png?v=0.9.9" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png?v=0.9.9">
 </head>
 <body>
 <main class="picker-app">
   <div class="workspace">
     <aside class="sidebar" aria-label="Picking session controls">
       <label class="upload" for="file">
-        <span class="upload-icon" aria-hidden="true">↑</span>
-        <span class="upload-title">Upload eBay / Brick Owl / BrickLink ZIP</span>
-        <span class="upload-note">Or select a single eBay or BrickLink CSV</span>
-        <input id="file" type="file" accept=".zip,.csv,application/zip,text/csv">
+        <span class="upload-icon" data-rc-icon="folder-open" aria-hidden="true"></span>
+        <span class="upload-title">ZIP / CSV</span>
+        <input id="file" aria-label="Import marketplace order ZIP or eBay / BrickLink CSV" type="file" accept=".zip,.csv,application/zip,text/csv">
       </label>
       <section id="stats" class="stats" hidden aria-live="polite">
-        <div class="stats-head">SESSION PROGRESS</div>
+        <div class="stats-head" data-rc-icon="clipboard-list" aria-label="Session progress"></div>
         <div class="statline"><span id="progressText">0 / 0 picked</span><span id="pct">0%</span></div>
         <div class="progress"><div id="bar" class="bar"></div></div>
         <div id="orderTracker" class="order-tracker" hidden aria-label="Order completion">
-          <div class="tracker-head"><span>ORDER COMPLETION</span><span id="orderReadyCount" class="tracker-count"></span></div>
+          <div class="tracker-head"><span data-rc-icon="package" aria-label="Order completion"></span><span id="orderReadyCount" class="tracker-count"></span></div>
           <div id="orderBadges" class="tracker-badges" role="list" aria-label="Picking progress by order bin"></div>
         </div>
-        <div id="meta" class="meta"></div>
-        <div id="fname" class="file"></div>
-        <div class="actions"><button type="button" class="reset" id="reset">Reset picked status</button></div>
+        <details id="sessionDetails" class="session-details"><summary><span data-rc-icon="eye"></span> Session details</summary><div id="meta" class="meta"></div>
+        <div id="fname" class="file"></div></details>
+        <div class="actions"><button type="button" class="reset" id="reset" data-rc-icon="refresh-cw" title="Reset picked and packed status">Reset</button></div>
       </section>
       <section id="controls" class="controls" aria-label="Workflow controls">
-        <div id="modebar" class="modebar" hidden><button type="button" id="pickMode" class="on">PICK</button><button type="button" id="packMode" disabled>PACK</button></div>
-        <div id="filters" class="filters" hidden><button type="button" data-f="all" class="on">ALL</button><button type="button" data-f="unpicked">UNPICKED</button><button type="button" data-f="picked">PICKED</button></div>
+        <div id="modebar" class="modebar" hidden><button type="button" id="pickMode" data-rc-icon="clipboard-list" class="on" aria-pressed="true">Pick</button><button type="button" id="packMode" data-rc-icon="package" aria-pressed="false" disabled>Pack</button></div>
+        <div id="filters" class="filters" hidden><button type="button" data-f="all" data-rc-icon="list" title="All items" aria-label="All items" aria-pressed="true" class="on"></button><button type="button" data-f="unpicked" data-rc-icon="circle" title="Unpicked items" aria-label="Unpicked items" aria-pressed="false"></button><button type="button" data-f="picked" data-rc-icon="check-circle" title="Picked items" aria-label="Picked items" aria-pressed="false"></button></div>
       </section>
-      <p class="local-note">Picking and packing progress is saved locally for each uploaded report.</p>
+      <details class="picker-help"><summary><span data-rc-icon="circle-help"></span> Help</summary><p>ZIP: eBay, Brick Owl (both CSVs), BrickLink. Single CSV: eBay or BrickLink. Tap a row to pick or undo; tap its photo to enlarge. Filters: all / unpicked / picked. Orange order letters identify the order bins. Packing unlocks when all items are picked. Confirm the order or tracking number before marking packed. Progress is saved locally for each uploaded report.</p></details>
     </aside>
     <section class="results" aria-label="Order picking and packing workspace">
-      <div class="results-header"><div><span class="eyebrow">WORKSPACE</span><h2>Picking &amp; packing checklist</h2></div></div>
+      <div class="results-header"><span data-rc-icon="clipboard-list"></span><h2 id="workspaceTitle">Pick</h2></div>
       <div id="mobileTrackerAnchor" hidden></div>
-      <div id="list"><div class="empty">Upload a marketplace ZIP or an eBay / BrickLink CSV to start a session.</div></div>
+      <div id="list" tabindex="0" aria-label="Order checklist"><div class="empty"><span data-rc-icon="folder-open"></span><span>ZIP / CSV</span></div></div>
     </section>
   </div>
 </main>
 <div id="completionNotice" class="completion-notice" hidden>
-  <div class="completion-symbol" aria-hidden="true">✓</div>
+  <div class="completion-symbol" data-rc-icon="check-circle" aria-hidden="true"></div>
   <div class="completion-copy" role="status" aria-live="polite" aria-atomic="true"><strong id="completionTitle"></strong><span id="completionDetails"></span><span class="completion-ready">Ready to bag for packing</span></div>
   <span id="completionLetter" class="completion-letter" aria-hidden="true"></span>
-  <button id="dismissCompletion" class="completion-dismiss" type="button" aria-label="Dismiss order completion notification">×</button>
+  <button id="dismissCompletion" class="completion-dismiss" type="button" aria-label="Dismiss order completion notification" data-rc-icon="x"></button>
 </div>
 <div id="imgModal" class="imgmodal" hidden role="dialog" aria-label="Enlarged part image">
-  <button type="button" class="closeimg" id="closeImg" aria-label="Close image">×</button>
+  <button type="button" class="closeimg" id="closeImg" aria-label="Close image" data-rc-icon="x"></button>
   <img id="bigImg" alt="Enlarged part image">
 </div>
 <script src="jszip.min.js"></script>
-<script src="picker.js"></script>
+<script src="ui/icons.js"></script>
+<script src="picker.js?v=0.9.9"></script>
 <script>
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));

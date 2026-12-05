@@ -1,6 +1,15 @@
-RC BRICK SHOP Order Picker & Packer v0.9.8
+RC BRICK SHOP Order Picker & Packer v0.9.9
 
-WHAT'S NEW
+WHAT'S NEW — v0.9.9
+- Shared RC universal offline SVG icons. Compact ZIP/CSV import, pick/pack and icon filters, numeric progress, bin and quantity indicators, collapsible session details and help.
+- Picking cards still toggle picked/unpicked. Green checkmarks identify picked rows; empty circles identify pending rows. Vertical marketplace labels and order-bin letters remain unchanged.
+- Landscape tablet layout keeps the control panel visible at typical viewport sizes; the checklist scrolls independently. Very large batches or open help may require internal sidebar scrolling. Phone portrait retains normal vertical scrolling.
+- Tracking/order confirmation, combined-shipment warnings and reset confirmation retained.
+- Service worker cache version updated; only older Order Picker caches are cleared.
+- Import, quantity, sorting, package grouping and storage keys are unchanged.
+- Local acceptance: original November 30 mixed ZIP produced identical 91 rows, 33 packing groups and four lettered orders. Isolated Chromium UI tested at 1133 x 744, 393 x 852 and 430 x 932; storage mocked, actual iOS Safari/PWA and photo retrieval not verified.
+
+PREVIOUS BEHAVIOR (v0.9.8)
 - Compact tablet sidebar keeps session controls in view on typical landscape iPad Mini screens; very large order batches scroll inside the badge area, and extremely short viewports retain a scroll fallback.
 - Completion notifications are horizontally centered over the picking workspace on tablet/desktop, near the bottom, and READY text has extra room on phones.
 - PICK mode tracks all lettered orders across the entire batch. Gray = not started, orange = in progress, green = all lots picked and ready to bag.
@@ -24,4 +33,4 @@ INSTALL / UPDATE
 3. Refresh or reopen the installed app so its service worker can update.
 4. Upload the same daily ZIP for the entire session. Progress is keyed to the uploaded file name and size, as in v0.9.5.
 
-The separate BL/BO Label Creator has not been updated yet; do not use it to generate BrickLink labels until it supports the same shared assignment rules.
+Use the current compatible RC BRICK SHOP Management BL/BO Label Creator for matching letter assignments. Verify the same daily report is used in both tools.
