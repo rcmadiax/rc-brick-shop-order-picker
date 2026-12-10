@@ -470,3 +470,26 @@ html {-webkit-text-size-adjust:100%;text-size-adjust:100%;}
   #mobileTrackerAnchor .tracker-badge {flex:0 0 40px;min-height:38px;padding:2px;}
   .group {margin:6px 0 5px;}
 }
+
+/* v0.9.17: comfortable vertical Brick Owl text in Pick and Pack.
+   Scope to Brick Owl; preserve other marketplace markers and the safe frame. */
+.market-tag.brick-owl {
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:.015em;
+  padding:6px 3px;
+  min-height:58px;
+}
+@media (max-width:430px) {
+  .market-tag.brick-owl {font-size:7.5px;padding:6px 2px;min-height:56px;}
+}
+/* The short-landscape marker is absolutely positioned. Reserve enough card
+   height for the order letter, gap and vertical label without clipping. */
+@media (orientation:landscape) and (max-height:529px) {
+  .pick-row .market-marker .market-tag.brick-owl,
+  .packline .market-marker .market-tag.brick-owl {
+    font-size:7.5px;min-height:0;padding:6px 2px;
+  }
+  .pick-row:has(> .market-marker > .brick-owl) > .card,
+  .packline:has(> .market-marker > .brick-owl) .packitem {min-height:90px;}
+}

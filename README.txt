@@ -1,4 +1,9 @@
-RC BRICK SHOP Order Picker & Packer v0.9.16
+RC BRICK SHOP Order Picker & Packer v0.9.17
+
+WHAT'S NEW — v0.9.17
+- Brick Owl vertical marketplace text uses slightly smaller type, reduced tracking and more clearance in Pick and Pack.
+- Short-landscape Brick Owl rows reserve enough space for the order letter and marketplace label. eBay and BrickLink markers, safe-area spacing, operational JavaScript and saved progress are unchanged.
+- Device verification pending. Refresh or reopen the same installed app to receive the new cache.
 
 WHAT'S NEW — v0.9.16
 - iPhone portrait uses a more compact control header with the progress count, bar and percentage on one line. Session details and Reset remain directly accessible with 44px touch targets.
