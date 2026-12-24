@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>RC BRICK SHOP • Order Picking &amp; Packing</title>
   <link rel="stylesheet" href="ui/icons.css">
-  <link rel="stylesheet" href="picker.css?v=0.9.17">
-  <link rel="manifest" href="manifest.webmanifest?v=0.9.17">
+  <link rel="stylesheet" href="picker.css?v=0.9.18">
+  <link rel="manifest" href="manifest.webmanifest?v=0.9.18">
   <meta name="theme-color" content="#f5f7fb">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Order Picker">
-  <link rel="icon" href="icons/icon-192.png?v=0.9.17" type="image/png">
-  <link rel="apple-touch-icon" href="icons/icon-192.png?v=0.9.17">
+  <link rel="icon" href="icons/icon-192.png?v=0.9.18" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png?v=0.9.18">
 </head>
 <body>
 <main class="picker-app">
@@ -39,7 +39,7 @@
         <div id="modebar" class="modebar" hidden><button type="button" id="pickMode" data-rc-icon="clipboard-list" class="on" aria-pressed="true">Pick</button><button type="button" id="packMode" data-rc-icon="package" aria-pressed="false" disabled>Pack</button></div>
         <div id="filters" class="filters" hidden><button type="button" data-f="all" data-rc-icon="list" title="All items" aria-label="All items" aria-pressed="true" class="on"></button><button type="button" data-f="unpicked" data-rc-icon="circle" title="Unpicked items" aria-label="Unpicked items" aria-pressed="false"></button><button type="button" data-f="picked" data-rc-icon="check-circle" title="Picked items" aria-label="Picked items" aria-pressed="false"></button></div>
       </section>
-      <details id="pickerHelp" class="picker-help"><summary><span data-rc-icon="circle-help"></span> Help</summary><p>ZIP: eBay, Brick Owl (both CSVs), BrickLink. Single CSV: eBay or BrickLink. Tap a row to pick or undo; tap its photo to enlarge. Filters: all / unpicked / picked. Orange order letters identify the order bins. Packing unlocks when all items are picked. Confirm the order or tracking number before marking packed. Progress is saved locally for each uploaded report.</p></details>
+      <details id="pickerHelp" class="picker-help"><summary><span data-rc-icon="circle-help"></span> Help</summary><p>ZIP: eBay, Brick Owl (both CSVs), BrickLink. Single CSV: eBay or BrickLink. Tap a row to pick or undo; tap its photo to enlarge. Filters: all / unpicked / picked. Orange order letters identify the order bins. Pack Brick Owl and BrickLink orders as you pick. Once all items are picked, Pack shows only eBay shipments. Confirm the order or tracking number before marking packed. Tap Back to packages to review or undo. Progress is saved locally for each uploaded report.</p></details>
     </aside>
     <section class="results" aria-label="Order picking and packing workspace">
       <div class="results-header"><span data-rc-icon="clipboard-list"></span><h2 id="workspaceTitle">Pick</h2></div>
@@ -50,7 +50,7 @@
 </main>
 <div id="completionNotice" class="completion-notice" hidden>
   <div class="completion-symbol" data-rc-icon="check-circle" aria-hidden="true"></div>
-  <div class="completion-copy" role="status" aria-live="polite" aria-atomic="true"><strong id="completionTitle"></strong><span id="completionDetails"></span><span class="completion-ready">Ready to bag for packing</span></div>
+  <div class="completion-copy" role="status" aria-live="polite" aria-atomic="true"><strong id="completionTitle"></strong><span id="completionDetails"></span><span class="completion-ready">Pack this order now</span></div>
   <span id="completionLetter" class="completion-letter" aria-hidden="true"></span>
   <button id="dismissCompletion" class="completion-dismiss" type="button" aria-label="Dismiss order completion notification" data-rc-icon="x"></button>
 </div>
@@ -60,7 +60,7 @@
 </div>
 <script src="jszip.min.js"></script>
 <script src="ui/icons.js"></script>
-<script src="picker.js?v=0.9.17"></script>
+<script src="picker.js?v=0.9.18"></script>
 <script>
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));

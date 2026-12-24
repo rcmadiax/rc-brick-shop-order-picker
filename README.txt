@@ -1,4 +1,10 @@
-RC BRICK SHOP Order Picker & Packer v0.9.17
+RC BRICK SHOP Order Picker & Packer v0.9.18
+
+WHAT'S NEW — v0.9.18
+- Pick still includes every imported lot. Pack BrickLink and Brick Owl orders during picking. Without eBay orders, the completed pick list stays available and Pack stays disabled.
+- Pack shows only eBay packages. Existing eBay tracking groups and order-number fallback are preserved. Confirming a package advances to the next unconfirmed shipment, wrapping around skipped ones.
+- A large green check appears once every eBay package is confirmed. Back to packages opens the most recently confirmed package without undoing it. Use the arrows to review, Undo packed to correct, or Done to return to the check.
+- Saved picking and eBay packing progress use the same report keys. No marketplace updates are sent.
 
 WHAT'S NEW — v0.9.17
 - Brick Owl vertical marketplace text uses slightly smaller type, reduced tracking and more clearance in Pick and Pack.
