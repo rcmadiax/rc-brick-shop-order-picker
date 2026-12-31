@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>RC BRICK SHOP • Order Picking &amp; Packing</title>
+  <title>Order Picker &amp; Packer · Brick Inventory Sync</title>
   <link rel="stylesheet" href="ui/icons.css">
-  <link rel="stylesheet" href="picker.css?v=0.9.19">
-  <link rel="manifest" href="manifest.webmanifest?v=0.9.19">
-  <meta name="theme-color" content="#f5f7fb">
+  <link rel="stylesheet" href="picker.css?v=0.9.20">
+  <link rel="manifest" href="manifest.webmanifest?v=0.9.20">
+  <meta name="theme-color" content="#f6f7fa">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Order Picker">
-  <link rel="icon" href="icons/icon-192.png?v=0.9.19" type="image/png">
-  <link rel="apple-touch-icon" href="icons/icon-192.png?v=0.9.19">
+  <link rel="icon" href="icons/order-picker-192.png?v=0.9.20" type="image/png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/order-picker-180.png">
 </head>
 <body>
 <main class="picker-app">
@@ -42,9 +42,9 @@
       <details id="pickerHelp" class="picker-help"><summary><span data-rc-icon="circle-help"></span> Help</summary><p>ZIP: eBay, Brick Owl (both CSVs), BrickLink. Single CSV: eBay or BrickLink. Tap a row to pick or undo; tap its photo to enlarge. Filters: all / unpicked / picked. Orange order letters identify the order bins. Pack Brick Owl and BrickLink orders as you pick. Once all items are picked, Pack shows only eBay shipments. Confirm the order or tracking number before marking packed. Tap Back to packages to review or undo. Progress is saved locally for each uploaded report.</p></details>
     </aside>
     <section class="results" aria-label="Order picking and packing workspace">
-      <div class="results-header"><span data-rc-icon="clipboard-list"></span><h2 id="workspaceTitle">Pick</h2></div>
+      <div class="results-header"><img src="icons/order-picker.webp" width="36" height="36" alt=""><strong>Order Picker <span>&amp; Packer</span></strong><h2 id="workspaceTitle">Pick</h2><img class="suite" src="suite.svg" alt="Brick Inventory Sync"></div>
       <div id="mobileTrackerAnchor" hidden></div>
-      <div id="list" tabindex="0" aria-label="Order checklist"><div class="empty"><span data-rc-icon="folder-open"></span><span>ZIP / CSV</span></div></div>
+      <div id="list" tabindex="0" aria-label="Order checklist"><section class="welcome"><img src="icons/order-picker.webp" alt=""><h1>Import your orders</h1><p>Choose a ZIP or CSV to start picking.</p><label for="file" class="choose"><span data-rc-icon="folder-open"></span>Choose file</label></section></div>
     </section>
   </div>
 </main>
@@ -60,7 +60,7 @@
 </div>
 <script src="jszip.min.js"></script>
 <script src="ui/icons.js"></script>
-<script src="picker.js?v=0.9.19"></script>
+<script src="picker.js?v=0.9.20"></script>
 <script>
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
